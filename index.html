@@ -1,0 +1,211 @@
+``html
+<!-- ... existing code ... -->
+                <!-- Дясна колона: Форма за запитване -->
+                <div class="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-md">
+                    <h3 class="font-heading font-bold text-2xl text-slate-900 mb-6">Запитване за оглед и оферта</h3>
+
+                    <!-- Съобщение за успешно изпращане (скрито по подразбиране) -->
+                    <div id="formSuccessBanner" class="hidden mb-6 bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-xl p-5">
+                        <div class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-emerald-600 text-xl mt-0.5"></i>
+                            <div>
+                                <div class="font-heading font-bold text-base">Благодарим ви!</div>
+                                <p class="text-sm text-emerald-800 mt-1">
+                                    Вашето запитване беше изпратено успешно до <strong>MDF GROUP EOOD</strong>. Ще се свържем с вас по телефона възможно най-скоро. При спешност можете да ни позвъните директно на <a href="tel:+359896083151" class="font-bold underline">0896 08 31 51</a>.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Информационно съобщение за локален / Preview режим -->
+                    <div id="formPreviewBanner" class="hidden mb-6 bg-amber-50 border border-amber-300 text-amber-950 rounded-xl p-5">
+                        <div class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-info text-amber-600 text-xl mt-0.5"></i>
+                            <div class="w-full">
+                                <div class="font-heading font-bold text-base">Тестов режим (Netlify Forms е готова!)</div>
+                                <p class="text-sm text-amber-900 mt-1">
+                                    В момента отваряте сайта в локална или Preview среда. Веднага щом качите папката в <strong>Netlify</strong>, формата ще започне автоматично да изпраща реални имейли с попълнените данни:
+                                </p>
+                                <pre id="formPreviewData" class="mt-3 bg-white/80 border border-amber-200 rounded-lg p-3 text-xs text-slate-800 whitespace-pre-wrap font-sans"></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Съобщение за грешка при валидация или мрежова грешка -->
+                    <div id="formErrorBanner" class="hidden mb-6 bg-red-50 border border-red-200 text-red-800 rounded-xl p-4 text-sm font-medium">
+                        Моля, попълнете коректно името, телефона и описанието на проекта.
+                    </div>
+
+                    <form id="contactForm" name="zapitvane-mdf-group" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="space-y-5" novalidate>
+                        <!-- Задължително скрито поле за разпознаване от Netlify Forms -->
+                        <input type="hidden" name="form-name" value="zapitvane-mdf-group" />
+
+                        <!-- Скрито honeypot поле за защита от спам ботове -->
+                        <p class="hidden">
+                            <label>Не попълвайте това поле: <input name="bot-field" /></label>
+                        </p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="clientName" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">Име и фамилия *</label>
+                                <input type="text" id="clientName" name="ime" required placeholder="Напр. Иван Петров" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-amber-500 focus:bg-white transition-colors">
+                            </div>
+                            <div>
+                                <label for="clientPhone" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">Телефон за връзка *</label>
+                                <input type="tel" id="clientPhone" name="telefon" required placeholder="Напр. 0888 123 456" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-amber-500 focus:bg-white transition-colors">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="clientEmail" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">Имейл адрес (по желание)</label>
+                            <input type="email" id="clientEmail" name="email" placeholder="Напр. ivan@example.com" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-amber-500 focus:bg-white transition-colors">
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="clientCity" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">Град / Регион</label>
+                                <select id="clientCity" name="region" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-amber-500 focus:bg-white transition-colors">
+                                    <option value="Благоевград">Благоевград</option>
+                                    <option value="Банско">Банско</option>
+                                    <option value="Разлог">Разлог</option>
+                                    <option value="Велинград">Велинград</option>
+                                    <option value="Друго населено място">Друго населено място</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="clientService" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">Интересувам се от</label>
+                                <select id="clientService" name="usluga" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-amber-500 focus:bg-white transition-colors">
+                                    <option value="Цялостен ремонт до ключ">Цялостен ремонт „до ключ“</option>
+                                    <option value="Груб строеж и бетонни конструкции">Груб строеж и бетонни конструкции</option>
+                                    <option value="Лепене на плочки и гранитогрес">Лепене на плочки и гранитогрес</option>
+                                    <option value="Фасадна топлоизолация">Фасадна топлоизолация</option>
+                                    <option value="Гипсокартон, шпакловка и боядисване">Гипсокартон, шпакловка и боядисване</option>
+                                    <option value="ВиК инсталации и комини">ВиК инсталации и комини</option>
+                                    <option value="Друга строителна услуга">Друга строителна услуга</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="clientMessage" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">Описание на обекта / сметка от калкулатора *</label>
+                            <textarea id="clientMessage" name="saobshtenie" required rows="4" placeholder="Опишете накратко обекта, приблизителна квадратура и желани срокове..." class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-amber-500 focus:bg-white transition-colors"></textarea>
+                        </div>
+
+                        <button id="submitBtn" type="submit" class="w-full bg-slate-900 hover:bg-slate-800 disabled:opacity-60 disabled:cursor-not-allowed text-amber-400 font-heading font-bold py-4 px-6 rounded-xl shadow-lg transition-all flex items-center justify-center gap-2.5 text-base">
+                            <i id="submitBtnIcon" class="fa-solid fa-paper-plane"></i>
+                            <span id="submitBtnText">Изпрати запитване</span>
+                        </button>
+                    </form>
+                </div>
+<!-- ... existing code ... -->
+            /* 5. ФОРМА ЗА КОНТАКТ (NETLIFY FORMS AJAX) */
+            const contactForm = document.getElementById('contactForm');
+            const formSuccessBanner = document.getElementById('formSuccessBanner');
+            const formPreviewBanner = document.getElementById('formPreviewBanner');
+            const formPreviewData = document.getElementById('formPreviewData');
+            const formErrorBanner = document.getElementById('formErrorBanner');
+            const submitBtn = document.getElementById('submitBtn');
+            const submitBtnIcon = document.getElementById('submitBtnIcon');
+            const submitBtnText = document.getElementById('submitBtnText');
+
+            const isLocalOrPreview = () => {
+                const host = window.location.hostname || '';
+                const proto = window.location.protocol || '';
+                return (
+                    proto === 'file:' ||
+                    proto === 'about:' ||
+                    host === '' ||
+                    host === 'localhost' ||
+                    host === '127.0.0.1' ||
+                    host.includes('googleusercontent.com') ||
+                    host.includes('webcontainer')
+                );
+            };
+
+            const setSubmittingState = (isSubmitting) => {
+                submitBtn.disabled = isSubmitting;
+                if (isSubmitting) {
+                    submitBtnIcon.className = 'fa-solid fa-spinner fa-spin';
+                    submitBtnText.textContent = 'Изпращане...';
+                } else {
+                    submitBtnIcon.className = 'fa-solid fa-paper-plane';
+                    submitBtnText.textContent = 'Изпрати запитване';
+                }
+            };
+
+            contactForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+
+                const name = document.getElementById('clientName').value.trim();
+                const phone = document.getElementById('clientPhone').value.trim();
+                const email = document.getElementById('clientEmail').value.trim();
+                const region = document.getElementById('clientCity').value;
+                const usluga = document.getElementById('clientService').value;
+                const message = document.getElementById('clientMessage').value.trim();
+
+                // Скриваме предишни банери
+                formSuccessBanner.classList.add('hidden');
+                formPreviewBanner.classList.add('hidden');
+                formErrorBanner.classList.add('hidden');
+
+                // Базова валидация
+                if (name.length < 2 || phone.length < 6 || message.length < 3) {
+                    formErrorBanner.innerHTML = 'Моля, попълнете коректно името, телефона и кратко описание на проекта.';
+                    formErrorBanner.classList.remove('hidden');
+                    formErrorBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    return;
+                }
+
+                setSubmittingState(true);
+
+                try {
+                    const formData = new FormData(contactForm);
+                    const encodedBody = new URLSearchParams(formData).toString();
+
+                    const response = await fetch('/', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                        body: encodedBody
+                    });
+
+                    if (response.ok && !isLocalOrPreview()) {
+                        formSuccessBanner.classList.remove('hidden');
+                        contactForm.reset();
+                        formSuccessBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    } else if (isLocalOrPreview()) {
+                        formPreviewData.textContent =
+                            `Име: ${name}\n` +
+                            `Телефон: ${phone}\n` +
+                            `Имейл: ${email || 'Не е посочен'}\n` +
+                            `Регион: ${region}\n` +
+                            `Услуга: ${usluga}\n` +
+                            `Съобщение:\n${message}`;
+                        formPreviewBanner.classList.remove('hidden');
+                        formPreviewBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    } else {
+                        throw new Error('Грешка при изпращане към сървъра');
+                    }
+                } catch (err) {
+                    if (isLocalOrPreview()) {
+                        formPreviewData.textContent =
+                            `Име: ${name}\n` +
+                            `Телефон: ${phone}\n` +
+                            `Имейл: ${email || 'Не е посочен'}\n` +
+                            `Регион: ${region}\n` +
+                            `Услуга: ${usluga}\n` +
+                            `Съобщение:\n${message}`;
+                        formPreviewBanner.classList.remove('hidden');
+                        formPreviewBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    } else {
+                        formErrorBanner.innerHTML = 'Възникна проблем при изпращането. Моля, опитайте отново или ни позвънете директно на <a href="tel:+359896083151" class="font-bold underline">0896 08 31 51</a>.';
+                        formErrorBanner.classList.remove('hidden');
+                        formErrorBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }
+                } finally {
+                    setSubmittingState(false);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
